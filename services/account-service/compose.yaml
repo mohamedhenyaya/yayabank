@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: 'postgres:17'
+    environment:
+      - 'POSTGRES_DB=account_db'
+      - 'POSTGRES_USER=account_user'
+      - 'POSTGRES_PASSWORD=secret'
+    ports:
+      - '5432'
