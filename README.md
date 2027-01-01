@@ -1,98 +1,57 @@
-\# YayaBank
+# YayaBank
 
-
+[![account-service CI](https://github.com/mohamedhenyaya/yayabank/actions/workflows/account-service-ci.yml/badge.svg)](https://github.com/mohamedhenyaya/yayabank/actions/workflows/account-service-ci.yml)
 
 Application bancaire fullstack en microservices, avec une chaîne CI/CD complète,
-
 du commit au déploiement sur AWS.
-
-
 
 > Projet de démonstration : toutes les données sont fictives.
 
+**Statut : en cours de développement.** Le socle du service Compte, son image Docker
+et sa CI sont en place. Prochaines étapes : analyse de qualité, puis gestion des comptes.
 
+## Lancer le service Compte
 
-\*\*Statut : en cours de développement.\*\* Prochaine étape : le service Compte.
+Prérequis : Java 25 et Docker.
 
+```bash
+git clone https://github.com/mohamedhenyaya/yayabank.git
+cd yayabank/services/account-service
+./mvnw spring-boot:run
+```
 
+Sous Windows, utiliser `.\mvnw.cmd spring-boot:run`.
+PostgreSQL démarre automatiquement. État du service : http://localhost:8080/actuator/health
 
-\## Fonctionnalités prévues
+## Architecture cible
 
-
-
-\- Consultation des comptes et des opérations
-
-\- Virements entre comptes
-
-\- Contrôle antifraude
-
-\- Notifications client
-
-
-
-\## Architecture
-
-
-
-| Service | Responsabilité |
-
-|---|---|
-
-| Compte | Soldes et écritures |
-
-| Virement | Cycle de vie d'un virement |
-
-| Fraude | Règles de contrôle |
-
-| Notification | Envoi des alertes |
-
-
-
-Les choix techniques sont expliqués dans les \[ADR](docs/adr).
-
-
-
-\## Technologies et avancement
-
-
-
-| Domaine | Technologies | Statut |
-
+| Service | Responsabilité | Statut |
 |---|---|---|
+| Compte | Soldes et écritures | En cours |
+| Virement | Cycle de vie d'un virement | Prévu |
+| Fraude | Règles de contrôle | Prévu |
+| Notification | Envoi des alertes | Prévu |
 
-| Backend | Java, Spring Boot, Spring Data JPA, Hibernate, Maven | Prévu |
+Les choix techniques sont expliqués dans les [ADR](docs/adr).
 
-| API | REST, OpenAPI / Swagger | Prévu |
+## Technologies et avancement
 
-| Données | PostgreSQL, Flyway | Prévu |
+| Domaine | En place | Prévu |
+|---|---|---|
+| Backend | Java 25, Spring Boot, Maven | API REST, OpenAPI / Swagger |
+| Données | PostgreSQL, configuration JPA et Flyway | Premières migrations et entités |
+| Tests | JUnit, Testcontainers | Mockito |
+| Conteneurs | Docker, Docker Compose | Publication des images |
+| CI et qualité | GitHub Actions | SonarQube, Trivy |
+| Déploiement | | Kubernetes, Helm, Argo CD |
+| Cloud | | AWS (ECR, EKS, RDS), Terraform |
+| Observabilité | Actuator | Prometheus, Grafana, OpenTelemetry |
+| Sécurité | | Spring Security, Keycloak, OAuth2, JWT |
+| Frontend | | Angular, TypeScript, RxJS |
+| Messagerie | | Kafka, RabbitMQ |
 
-| Tests | JUnit, Mockito, Testcontainers | Prévu |
+## Méthode de travail
 
-| Conteneurs | Docker, Docker Compose | Prévu |
-
-| CI et qualité | GitHub Actions, SonarQube, Trivy | Prévu |
-
-| Déploiement | Kubernetes, Helm, Argo CD | Prévu |
-
-| Cloud | AWS (ECR, EKS, RDS), Terraform | Prévu |
-
-| Observabilité | Prometheus, Grafana, OpenTelemetry | Prévu |
-
-| Sécurité | Spring Security, Keycloak, OAuth2, JWT | Prévu |
-
-| Frontend | Angular, TypeScript, RxJS | Prévu |
-
-| Messagerie | Kafka, RabbitMQ | Prévu |
-
-
-
-\## Méthode de travail
-
-
-
-\- Une issue, une branche et une Pull Request par tâche
-
-\- Commits conventionnels (`feat:`, `fix:`, `test:`, `docs:`)
-
-\- Relecture de chaque Pull Request avant fusion
-
+- Une issue, une branche et une Pull Request par tâche
+- Commits conventionnels (`feat:`, `fix:`, `test:`, `docs:`)
+- CI obligatoire avant chaque fusion dans `main`
