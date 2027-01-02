@@ -13,6 +13,11 @@ RUN ./mvnw -B package -DskipTests
 FROM eclipse-temurin:25-jre
 WORKDIR /app
 
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -f /usr/bin/pebble \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --system spring && useradd --system --gid spring spring
 COPY --from=build /app/target/*.jar app.jar
 USER spring
